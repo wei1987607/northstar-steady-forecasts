@@ -337,6 +337,8 @@ def main():
                 "positions": {s: p.get("qty") for s, p in positions.items()},
                 "gross_est": round(gross, 2), "fills": n_fills,
                 "tagged_orders": tagged, "fees_total": account.get("fees_total"),
+                "day_locked": day in state["locked_days"],
+                "market_contracts": len(market),
                 "bot_running": True})
             log(f"tick equity={equity:.2f} day={day} pnl={day_pnl:+.3%} "
                 f"positions={len(positions)} gross~${gross:.0f} fills={n_fills} "
